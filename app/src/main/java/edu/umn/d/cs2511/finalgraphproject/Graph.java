@@ -1,0 +1,53 @@
+package edu.umn.d.cs2511.finalgraphproject;
+import java.util.HashMap;
+import java.util.LinkedList;
+
+public class Graph {
+
+    public Graph() {
+        adjacencyList = new HashMap<>(1024);
+    }
+    public int numVertices() {
+        return adjacencyList.size();
+    }
+
+    public void addVertex( Vertex v ) {
+        if (!adjacencyList.containsKey( v )) { // you can query a hashmap to see if contains a key
+            // add a key to the hash map with the put function, takes a key followed by a value
+            adjacencyList.put(v, new LinkedList<>());
+        }
+    }
+
+    public void addEdge( Vertex srcV, Vertex dstV ) {
+
+        // does srcV exist?
+        if ( adjacencyList.containsKey(srcV) ) {
+            // get the "value" or the LinkedList<Vertex> at key: srcV
+            Edge edge = new Edge(srcV, dstV);
+            LinkedList<Edge> edgeLinkedList = adjacencyList.get(srcV);
+            edgeLinkedList.add(edge);
+        }
+    }
+
+    public int getNumEdges() {
+        int edgeSum = 0;
+        // range based for loops for hashmaps are different...
+        // need to iterate over the entries in the hashmap..
+        for (HashMap.Entry<Vertex,LinkedList<Edge>> hEntry : adjacencyList.entrySet() ) {
+            edgeSum = edgeSum + hEntry.getValue().size();
+        }
+        return edgeSum;
+    }
+
+
+    // Create the adjacency list that the graph will use to to represent vertices
+    // and edges
+    // private ArrayList< LinkedList< Integer > > adjacencyList;
+
+    // HashMap< Key, Value > templated container
+    // We want to look up the linked list of "edges" associated with a vertex object
+    //private final HashMap< Vertex, LinkedList< Vertex > > adjacencyList;
+
+    // this is the next refactor...
+    private final HashMap< Vertex, LinkedList< Edge > > adjacencyList;
+}
