@@ -4,8 +4,7 @@ import java.util.Map;
 public class Maze {
     private int[][] mazeGrid;
 
-    public int[][]getMazeGrid() {
+    public int[][] getMazeGrid() {
         return mazeGrid;
     }
-
 }

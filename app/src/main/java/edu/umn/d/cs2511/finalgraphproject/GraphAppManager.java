@@ -9,6 +9,10 @@ public class GraphAppManager {
         graph = makeGraphFromMazeDescription(maze);
     }
 
+    /**
+     * Returns the created graph
+     * @return graph
+     */
     public Graph getGraph() {
         return graph;
     }
@@ -52,6 +56,12 @@ public class GraphAppManager {
         return graph;
     }
 
-    public void initializeGraph() {
+    /**
+     * Initializes the graph in presenter
+     * @return graph
+     */
+    public Graph initializeGraph() {
+        graph = makeGraphFromMazeDescription(maze);
+        return graph;
     }
 }

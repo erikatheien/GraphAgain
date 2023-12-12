@@ -40,37 +40,8 @@ public class Presenter implements MVP_GraphContract.Presenter {
     }
 
     public void traverseWithDijkstras(Vertex startNode, Vertex endNode) {
-        Map<Vertex, Float> distances = dijkstras.dijkstrasTraversal(graphManager.getGraph(), startNode);
-        LinkedList<Vertex> shortestPath = reconstructShortestPath(distances, startNode, endNode);
-
+        LinkedList<Vertex> shortestPath = dijkstras.dijkstrasTraversal(graphManager.getGraph(), startNode, endNode);
         view.displayShortestPath(shortestPath);
-    }
-    private LinkedList<Vertex> reconstructShortestPath(Map<Vertex, Float> distances, Vertex startNode, Vertex endNode) {
-        LinkedList<Vertex> path = new LinkedList<>();
-        Vertex current = endNode;
-
-        while (current != null) {
-            path.addFirst(current);
-            current = getPreviousVertex(distances, current);
-        }
-
-        return path;
-    }
-
-    private Vertex getPreviousVertex(Map<Vertex, Float> distances, Vertex currentVertex) {
-        float currentDistance = distances.get(currentVertex);
-
-        for (Edge edge : currentVertex.getAdjacencyList()) {
-            Vertex neighbor = edge.getNeighborVertex(currentVertex);
-            float edgeWeight = edge.getWeight();
-            float newDistance = distances.get(currentVertex) - edgeWeight;
-
-            if (newDistance == distances.get(neighbor)) {
-                return neighbor;
-            }
-        }
-
-        return null;
     }
 }
 

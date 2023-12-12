@@ -33,7 +33,8 @@ public class GraphTraversal {
         return traversalResult;
     }
 
-    public static Map<Vertex, Float> dijkstrasTraversal (Graph graph, Vertex source) {
+    public LinkedList<Vertex> dijkstrasTraversal (Graph graph, Vertex startVertex, Vertex endVertex) {
+        LinkedList<Vertex> shortestPath = new LinkedList<>();
         Map<Vertex, Float> distances = new HashMap<>();
         PriorityQueue<Vertex> priorityQueue = new PriorityQueue<>(Comparator.comparing(distances::get));
 
@@ -41,9 +42,9 @@ public class GraphTraversal {
         for (Vertex vertex : graph.getVertices()) {
             distances.put(vertex, Float.POSITIVE_INFINITY);
         }
-        distances.put(source, 0.0f);
+        distances.put(startVertex, 0.0f);
 
-        priorityQueue.add(source);
+        priorityQueue.add(startVertex);
 
         while (!priorityQueue.isEmpty()) {
             Vertex currentVertex = priorityQueue.poll();
@@ -59,7 +60,14 @@ public class GraphTraversal {
             }
         }
 
-        return distances;
+        // Reconstruct the shortest path
+        Vertex current = endVertex;
+        while (current != null) {
+            shortestPath.addFirst(current);
+            current = distances.get(current) != 0 ? current : null;
+        }
+
+        return shortestPath;
     }
 }
 
