@@ -18,6 +18,10 @@ public class Graph {
         }
     }
 
+    public Vertex[] getVertices() {
+        return adjacencyList.keySet().toArray(new Vertex[0]);
+    }
+
     public void addEdge( Vertex srcV, Vertex dstV ) {
 
         // does srcV exist?
@@ -50,4 +54,5 @@ public class Graph {
 
     // this is the next refactor...
     private final HashMap< Vertex, LinkedList< Edge > > adjacencyList;
+
 }

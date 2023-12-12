@@ -13,6 +13,8 @@ import android.widget.ImageButton;
 
 import android.util.Log;
 
+import java.util.LinkedList;
+
 
 public class MainActivity extends AppCompatActivity implements MVP_GraphContract.View {
 
@@ -48,5 +50,20 @@ public class MainActivity extends AppCompatActivity implements MVP_GraphContract
     public void beginOnClick(View view) {
         Intent intent = new Intent(MainActivity.this, MazeActivity.class);
         startActivity(intent);
+    }
+
+    @Override
+    public void displayGraph(Graph graph) {
+
+    }
+
+    @Override
+    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
+
+    }
+
+    @Override
+    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
+
     }
 }
