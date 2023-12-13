@@ -5,21 +5,13 @@ import java.util.LinkedList;
 public class Vertex {
 
     private String vLabel;
-
-    private LinkedList<Edge> m_adjacencyList = new LinkedList<>();
+    private LinkedList<Edge> m_adjacencyList;
     private boolean visited;
 
-
-    public Vertex() {
-        vLabel = "Unassigned";
-        m_adjacencyList = new LinkedList<>();
-        visited = false;
-    }
-
     public Vertex(String label) {
-        vLabel = label;
-        m_adjacencyList = new LinkedList<>();
-        visited = false;
+        this.vLabel = label;
+        this.m_adjacencyList = new LinkedList<>();
+        this.visited = false;
     }
 
     public String getLabel() {
@@ -37,6 +29,14 @@ public class Vertex {
 
     public void setVisitStatus(boolean visited) {
         this.visited = visited;
+    }
+
+    public void addEdge(Edge edge) {
+        m_adjacencyList.add(edge);
+    }
+
+    public void removeEdge(Edge edge) {
+        m_adjacencyList.remove(edge);
     }
 
 

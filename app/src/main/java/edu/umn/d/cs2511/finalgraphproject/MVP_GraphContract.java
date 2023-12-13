@@ -25,10 +25,10 @@ public interface MVP_GraphContract{
         void initializeGraph();
 
         // Perform a graph traversal using breadth-first search
-        void traverseWithBreadthFirst(Vertex startNode);
+        void traverseWithBreadthFirst(Vertex source);
 
         // Perform a graph traversal using Dijkstra's algorithm
-        void traverseWithDijkstras(Vertex startNode, Vertex endNode);
+        void traverseWithDijkstras(Vertex source);
         //second action - check to see if person is in DB
     }
 

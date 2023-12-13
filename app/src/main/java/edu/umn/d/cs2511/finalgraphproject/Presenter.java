@@ -13,7 +13,6 @@ public class Presenter implements MVP_GraphContract.Presenter {
     public Presenter() {
         breadthFirst = new GraphTraversal();
         dijkstras = new GraphTraversal();
-        //add maze object somehow???
         graphManager = new GraphAppManager(new Maze());
     }
 
@@ -34,14 +33,14 @@ public class Presenter implements MVP_GraphContract.Presenter {
         view.displayGraph(graph);
     }
 
-    public void traverseWithBreadthFirst(Vertex startNode) {
-        LinkedList<Vertex> traverseResult = breadthFirst.breadthFirstTraversal(graphManager.getGraph(), startNode);
-        view.displayTraverseResult(traverseResult);
+    public void traverseWithBreadthFirst(Vertex source) {
+        GraphTraversal.breadthFirstTraversal(source);
     }
 
-    public void traverseWithDijkstras(Vertex startNode, Vertex endNode) {
-        LinkedList<Vertex> shortestPath = dijkstras.dijkstrasTraversal(graphManager.getGraph(), startNode, endNode);
-        view.displayShortestPath(shortestPath);
+    //fix
+    public void traverseWithDijkstras(Vertex source) {
+        Graph graph = graphManager.getGraph();
+        GraphTraversal.dijkstrasTraversal(graph, source);
     }
 }
 

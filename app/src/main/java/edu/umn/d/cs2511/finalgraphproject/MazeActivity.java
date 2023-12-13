@@ -4,11 +4,29 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 
-public class MazeActivity extends AppCompatActivity {
+import java.util.LinkedList;
+
+public class MazeActivity extends AppCompatActivity implements MVP_GraphContract.View {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maze);
+    }
+
+
+    @Override
+    public void displayGraph(Graph graph) {
+
+    }
+
+    @Override
+    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
+
+    }
+
+    @Override
+    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
+
     }
 }

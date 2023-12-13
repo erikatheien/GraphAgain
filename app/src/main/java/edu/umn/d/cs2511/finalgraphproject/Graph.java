@@ -1,6 +1,10 @@
 package edu.umn.d.cs2511.finalgraphproject;
+import java.io.LineNumberReader;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 
 public class Graph {
 
@@ -33,6 +37,15 @@ public class Graph {
         }
     }
 
+    public Edge[] getEdges() {
+        List<Edge> allEdges = new ArrayList<>();
+
+        for(LinkedList<Edge> edgeLinkedList : adjacencyList.values()) {
+            allEdges.addAll(edgeLinkedList);
+        }
+        return allEdges.toArray(new Edge[0]);
+    }
+
     public int getNumEdges() {
         int edgeSum = 0;
         // range based for loops for hashmaps are different...
@@ -42,7 +55,6 @@ public class Graph {
         }
         return edgeSum;
     }
-
 
     // Create the adjacency list that the graph will use to to represent vertices
     // and edges

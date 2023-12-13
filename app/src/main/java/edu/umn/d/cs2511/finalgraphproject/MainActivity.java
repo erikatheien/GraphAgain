@@ -52,6 +52,8 @@ public class MainActivity extends AppCompatActivity implements MVP_GraphContract
         startActivity(intent);
     }
 
+    //these need to not ...be here:
+
     @Override
     public void displayGraph(Graph graph) {
 
