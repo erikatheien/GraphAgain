@@ -6,13 +6,18 @@ public class Edge {
     private final Vertex src;
     private final Vertex dst;
     //private boolean visited;
+    private final float weight;
 
-    public Edge(Vertex source, Vertex destination) {
+    public Edge(Vertex source, Vertex destination, float weight) {
         if (source == null || destination == null) {
             throw new IllegalArgumentException("Cannot be null");
         }
+        if (weight < 0) {
+            throw new IllegalArgumentException("Weight cannot be NEGATIVEEE");
+        }
         this.src = source;
         this.dst = destination;
+        this.weight = weight;
     }
 
     public Vertex getSource() {
@@ -21,6 +26,10 @@ public class Edge {
 
     public Vertex getDestination() {
         return dst;
+    }
+
+    public Float getWeight() {
+        return weight;
     }
 
     @Override
@@ -37,8 +46,5 @@ public class Edge {
             // Handle the case where the provided vertex is not part of the edge
             return null;
         }
-    }
-
-    public Float getWeight() {
     }
 }

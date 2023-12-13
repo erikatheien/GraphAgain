@@ -33,15 +33,13 @@ public class GraphTraversal {
     }
 
     public static void dijkstrasTraversal(Graph graph, Vertex source) {
-        // Initialize distances to all vertices
         Map<Vertex, Float> distances = new HashMap<>();
         PriorityQueue<Vertex> priorityQueue = new PriorityQueue<>(Comparator.comparing(distances::get));
 
-        // Set distance of source to 0.0
+        //set first vertex/source to 0
         distances.put(source, 0.0f);
 
-        // Initialize distances to Infinity for all other vertices
-        for (Vertex vertex : graph.getVertices()) {
+        for (Vertex vertex: graph.getVertices()) {
             if (!vertex.equals(source)) {
                 distances.put(vertex, Float.POSITIVE_INFINITY);
             }
@@ -61,7 +59,6 @@ public class GraphTraversal {
                     if (alternateDistToV < distances.get(v)) {
                         distances.put(v, alternateDistToV);
 
-                        // Update priority queue by removing and adding the vertex
                         priorityQueue.remove(v);
                         priorityQueue.add(v);
                     }

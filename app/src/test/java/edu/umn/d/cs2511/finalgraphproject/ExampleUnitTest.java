@@ -58,17 +58,7 @@ public class ExampleUnitTest {
     private Graph createSampleGraph() {
         Graph graph = new Graph();
 
-        Vertex vertexA = new Vertex("A");
-        Vertex vertexB = new Vertex("B");
-        Vertex vertexC = new Vertex("C");
 
-        graph.addVertex(vertexA);
-        graph.addVertex(vertexB);
-        graph.addVertex(vertexC);
-
-        graph.addEdge(vertexA, vertexB);
-        graph.addEdge(vertexA, vertexC);
-        graph.addEdge(vertexB, vertexC);
 
         return graph;
     }

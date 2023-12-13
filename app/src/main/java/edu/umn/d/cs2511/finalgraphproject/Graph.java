@@ -26,24 +26,29 @@ public class Graph {
         return adjacencyList.keySet().toArray(new Vertex[0]);
     }
 
-    public void addEdge( Vertex srcV, Vertex dstV ) {
+    public void addEdge( Vertex srcV, Vertex dstV, float weight ) {
 
         // does srcV exist?
         if ( adjacencyList.containsKey(srcV) ) {
             // get the "value" or the LinkedList<Vertex> at key: srcV
-            Edge edge = new Edge(srcV, dstV);
+            Edge edge = new Edge(srcV, dstV, weight);
             LinkedList<Edge> edgeLinkedList = adjacencyList.get(srcV);
             edgeLinkedList.add(edge);
         }
     }
 
-    public Edge[] getEdges() {
-        List<Edge> allEdges = new ArrayList<>();
+    public Edge[] getEdges(Vertex v) {
+        LinkedList<Edge> edgeLinkedList = adjacencyList.get(v);
 
-        for(LinkedList<Edge> edgeLinkedList : adjacencyList.values()) {
-            allEdges.addAll(edgeLinkedList);
+        if (edgeLinkedList != null) {
+            return edgeLinkedList.toArray(new Edge[0]);
+        } else {
+            return new Edge[0];
         }
-        return allEdges.toArray(new Edge[0]);
+//        for(LinkedList<Edge> edgeLinkedList : adjacencyList.values()) {
+//            allEdges.addAll(edgeLinkedList);
+//        }
+//        return allEdges.toArray(new Edge[0]);
     }
 
     public int getNumEdges() {

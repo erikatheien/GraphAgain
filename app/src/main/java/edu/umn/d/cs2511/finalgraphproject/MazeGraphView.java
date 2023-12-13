@@ -25,8 +25,11 @@ public class MazeGraphView extends View {
         }
 
         // Draw edges
-        for (Edge edge : graph.getEdges()) {
-            //Draw edge between edge.getSource() and edge.getDestination()
+        for (Vertex vertex : graph.getVertices()) {
+            Edge[] edges = graph.getEdges(vertex);
+            for (Edge edge : edges) {
+                //Draw edge between edge.getSource() and edge.getDestination()
+            }
         }
 
         // Draw traversal path
