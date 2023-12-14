@@ -4,16 +4,20 @@ import java.util.LinkedList;
 import java.util.Map;
 
 public class Presenter implements MVP_GraphContract.Presenter {
+    //needs to have access to mazeView
+    private MVP_GraphContract.View view;
+    private Graph newGraph = new Graph();
     private GraphTraversal breadthFirst;
     private GraphTraversal dijkstras;
     private GraphAppManager graphManager;
 
-    private MVP_GraphContract.View view;
-
     public Presenter() {
-        breadthFirst = new GraphTraversal();
-        dijkstras = new GraphTraversal();
-        graphManager = new GraphAppManager(new Maze());
+        //graph manager initialization
+        graphManager = new GraphAppManager();
+
+        breadthFirst = new GraphTraversal(newGraph);
+        dijkstras = new GraphTraversal(newGraph);
+
     }
 
     @Override
@@ -34,13 +38,16 @@ public class Presenter implements MVP_GraphContract.Presenter {
     }
 
     public void traverseWithBreadthFirst(Vertex source) {
-        GraphTraversal.breadthFirstTraversal(source);
+        breadthFirst.breadthFirstTraversal(source);
+    }
+
+    public LinkedList<Vertex> getTraversalOrder() {
+        return breadthFirst.vertexOrdering();
     }
 
     //fix
     public void traverseWithDijkstras(Vertex source) {
-        Graph graph = graphManager.getGraph();
-        GraphTraversal.dijkstrasTraversal(graph, source);
+        dijkstras.dijkstrasTraversal(newGraph, source);
     }
 }
 

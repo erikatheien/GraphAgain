@@ -2,17 +2,35 @@ package edu.umn.d.cs2511.finalgraphproject;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.util.AttributeSet;
 import android.view.View;
+import android.graphics.Paint;
 
 import java.util.LinkedList;
 
 public class MazeGraphView extends View {
 
+    //DRAW HERE !!!
     private Graph graph;
     private LinkedList<Vertex> traversalResult;
+    private Paint vertexPaint;
+    private Paint edgePaint;
 
-    public MazeGraphView(Context context) {
-        super(context);
+    public MazeGraphView(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        initializePaint();
+    }
+
+    public void initializePaint() {
+        vertexPaint = new Paint();
+        vertexPaint.setColor(getResources().getColor(R.color.coral));
+        vertexPaint.setStyle(Paint.Style.FILL);
+
+        edgePaint = new Paint();
+        // set color and stroke width
+        edgePaint.setColor(getResources().getColor(R.color.palepink));
+        edgePaint.setStyle(Paint.Style.STROKE);
+        edgePaint.setStrokeWidth(5);
     }
 
     @Override
@@ -39,6 +57,17 @@ public class MazeGraphView extends View {
                 Vertex nextVertex = traversalResult.get(i + 1);
             }
         }
+    }
+    private void drawVertex(Canvas canvas, Vertex vertex) {
+        // Implement the logic to draw a vertex on the canvas
+    }
+
+    private void drawEdge(Canvas canvas, Edge edge) {
+        // Implement the logic to draw an edge on the canvas
+    }
+
+    private void drawTraversalPath(Canvas canvas, Vertex currentVertex, Vertex nextVertex) {
+        // Implement the logic to draw the traversal path on the canvas
     }
 }
 

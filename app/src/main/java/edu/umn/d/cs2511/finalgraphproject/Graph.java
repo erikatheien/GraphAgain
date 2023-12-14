@@ -70,6 +70,10 @@ public class Graph {
     //private final HashMap< Vertex, LinkedList< Vertex > > adjacencyList;
 
     // this is the next refactor...
+
+    public LinkedList<Edge> getNeighbors(Vertex src) {
+        return adjacencyList.getOrDefault(src, new LinkedList<>());
+    }
     private final HashMap< Vertex, LinkedList< Edge > > adjacencyList;
 
 }

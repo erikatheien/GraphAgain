@@ -16,13 +16,13 @@ import android.util.Log;
 import java.util.LinkedList;
 
 
-public class MainActivity extends AppCompatActivity implements MVP_GraphContract.View {
+public class MainActivity extends AppCompatActivity {
 
     //variables
     private ImageButton sealButton;
     private boolean isImage1 = true;
 
-    private MVP_GraphContract.Presenter presenter;
+    //private MVP_GraphContract.Presenter presenter;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,18 +54,18 @@ public class MainActivity extends AppCompatActivity implements MVP_GraphContract
 
     //these need to not ...be here:
 
-    @Override
-    public void displayGraph(Graph graph) {
-
-    }
-
-    @Override
-    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
-
-    }
-
-    @Override
-    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
-
-    }
+//    @Override
+//    public void displayGraph(Graph graph) {
+//
+//    }
+//
+//    @Override
+//    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
+//
+//    }
+//
+//    @Override
+//    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
+//
+//    }
 }

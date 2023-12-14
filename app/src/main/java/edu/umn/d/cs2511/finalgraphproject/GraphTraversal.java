@@ -10,29 +10,48 @@ import java.util.HashMap;
 import java.util.Set;
 
 public class GraphTraversal {
-    public static void breadthFirstTraversal(Vertex startVertex) {
-        Set<Vertex> visited = new HashSet<>();
-        Queue<Vertex> queue = new LinkedList<>();
 
-        queue.add(startVertex);
-        visited.add(startVertex);
+    private static Map<Vertex, Float> distances;
+    private Graph graph;
+    private LinkedList<Vertex> visitOrder;
 
-        while (!queue.isEmpty()) {
-            Vertex currentVertex = queue.poll();
-            System.out.println("Visited: " + currentVertex.getLabel());
+    GraphTraversal(Graph g) {
+        graph = g;
+        visitOrder = new LinkedList<>();
+    }
 
-            for (Edge edge : currentVertex.getAdjacencyList()) {
-                Vertex neighbor = edge.getNeighborVertex(currentVertex);
+    //uses queue!
+    public void breadthFirstTraversal (Vertex v) {
 
-                if (!visited.contains(neighbor)) {
-                    queue.add(neighbor);
-                    visited.add(neighbor);
+        Queue<Vertex> q = new LinkedList<>();
+        q.add(v);
+
+        while (!q.isEmpty()) {
+
+            Vertex next = q.remove();
+
+            if (!next.getVisitStatus()) {
+                next.setVisitStatus(true);
+                visitOrder.add(next);
+
+                LinkedList<Edge> neighborList = graph.getNeighbors(next);
+
+                for (Edge e : neighborList) {
+                    Vertex neighborVertex = e.getNeighborVertex(next);
+                    if (!neighborVertex.getVisitStatus()) {
+                        q.add(neighborVertex);
+                    }
                 }
             }
+
         }
     }
 
-    public static void dijkstrasTraversal(Graph graph, Vertex source) {
+    public LinkedList<Vertex> vertexOrdering() {
+        return new LinkedList<>(visitOrder);
+    }
+
+    public void dijkstrasTraversal(Graph graph, Vertex source) {
         Map<Vertex, Float> distances = new HashMap<>();
         PriorityQueue<Vertex> priorityQueue = new PriorityQueue<>(Comparator.comparing(distances::get));
 
@@ -65,6 +84,10 @@ public class GraphTraversal {
                 }
             }
         }
+    }
+
+    public static Map<Vertex, Float> getDistances() {
+        return distances;
     }
 
 //    public static LinkedList<Vertex> dijkstrasTraversal (Graph graph, Vertex startVertex, Vertex endVertex) {

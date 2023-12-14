@@ -18,6 +18,7 @@ public class MazeActivity extends AppCompatActivity implements MVP_GraphContract
     @Override
     public void displayGraph(Graph graph) {
 
+
     }
 
     @Override
