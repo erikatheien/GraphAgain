@@ -34,12 +34,12 @@ public class MazeGraphView extends View {
         edgePaint = new Paint();
         edgePaint.setColor(getResources().getColor(R.color.palepink));
         edgePaint.setStyle(Paint.Style.STROKE);
-        edgePaint.setStrokeWidth(5);
+        edgePaint.setStrokeWidth(20);
 
         traversalPaint = new Paint();
         traversalPaint.setColor(getResources().getColor(R.color.black));
         traversalPaint.setStyle(Paint.Style.STROKE);
-        traversalPaint.setStrokeWidth(5);
+        traversalPaint.setStrokeWidth(10);
 
     }
 
