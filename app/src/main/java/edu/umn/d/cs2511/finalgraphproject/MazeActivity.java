@@ -9,6 +9,7 @@ import java.util.LinkedList;
 public class MazeActivity extends AppCompatActivity implements MVP_GraphContract.View {
 
     MazeGraphView mazeGraphView;
+    GraphAppManager graphAppManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -16,6 +17,13 @@ public class MazeActivity extends AppCompatActivity implements MVP_GraphContract
         setContentView(R.layout.activity_maze);
 
         mazeGraphView = findViewById(R.id.mazeGraphView);
+        graphAppManager = new GraphAppManager();
+
+        //get graph from graphappmanager
+        Graph graphObject = graphAppManager.getGraph();
+
+        //display graph upon creation
+        displayGraph(graphObject);
     }
 
     @Override
@@ -23,6 +31,7 @@ public class MazeActivity extends AppCompatActivity implements MVP_GraphContract
         mazeGraphView.setGraph(graphObject);
 
     }
+
 
 //    @Override
 //    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
