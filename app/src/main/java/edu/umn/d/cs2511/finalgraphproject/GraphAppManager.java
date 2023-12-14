@@ -44,7 +44,11 @@ public class GraphAppManager {
 
     }
 
-    private Graph makeGraphFromMazeDescription() {
+    /**
+     *
+     * @return
+     */
+    public Graph makeGraphFromMazeDescription() {
         int[][] mazeGrid = {
                 {1, 1, 1, 1, 1},
                 {0, 0, 0, 0, 1},

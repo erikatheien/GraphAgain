@@ -1,6 +1,7 @@
 package edu.umn.d.cs2511.finalgraphproject;
 import java.io.LineNumberReader;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -83,5 +84,9 @@ public class Graph {
             }
         }
         return null;
+    }
+
+    public int getNumVertices() {
+        return adjacencyList.size();
     }
 }

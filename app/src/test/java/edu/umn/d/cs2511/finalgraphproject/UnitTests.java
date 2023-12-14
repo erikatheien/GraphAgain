@@ -42,11 +42,6 @@ public class UnitTests {
         assertTrue(vertexB.getVisitStatus());
         assertTrue(vertexC.getVisitStatus());
     }
-    @Test
-    public void testBreadthFirstTraversal2() {
-        // Create a sample graph
-
-    }
 
     @Test
     public void testDijkstrasTraversal() {
@@ -83,23 +78,17 @@ public class UnitTests {
 
     }
 
-//        Vertex sourceVertex = new Vertex("A");
-//
-//        //set traversal
-//        GraphTraversal graphTraversal = new GraphTraversal(testGraph);
-//        graphTraversal.dijkstrasTraversal(testGraph, sourceVertex);
-//
-//        //test the ORDERRR
-//        Map<Vertex, Float> distances = GraphTraversal.getDistances();
-//
-//
-//        //get me distance between vertices to match whats on paper
-//        // Assert the order of visitation
-//        assertEquals(sourceVertex, distances.keySet().toArray()[0]);  // Source vertex should be the first visited
-//        assertEquals(new Vertex("B"), distances.keySet().toArray()[1]);  //Vertex B should be 2nd visited
-//        assertEquals(new Vertex("C"), distances.keySet().toArray()[2]);  //Vertex C should be 3rd visited
-//        assertEquals(new Vertex("D"), distances.keySet().toArray()[3]);  //Vertex D should be 4th visited I THINKKKK
+    @Test
+    public void testingMakingAGraphFromMazeDescription() {
+        GraphAppManager graphCreator = new GraphAppManager();
 
+        Graph graph = graphCreator.makeGraphFromMazeDescription();
+
+        //testing the amount of vertices and edges for connecting vertices
+        assertEquals(9, graph.getNumVertices());
+        assertEquals(16, graph.getNumEdges());
+
+    }
 
     //sample graph
     private Graph createSampleGraph() {
@@ -118,9 +107,5 @@ public class UnitTests {
         graph.addEdge(vertexB, vertexC, 3.0f);
 
         return graph;
-    }
-
-    private Vertex getStartVertex() {
-        return new Vertex("A");
     }
 }
