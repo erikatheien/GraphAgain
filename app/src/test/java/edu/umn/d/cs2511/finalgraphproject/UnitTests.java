@@ -19,6 +19,7 @@ public class UnitTests {
     public UnitTests(){
         testGraph = new Graph();
     }
+    //passes
     @Test
     public void testBreadthVisits() {
         Vertex vertexA = new Vertex("A");
@@ -41,6 +42,36 @@ public class UnitTests {
         assertTrue(vertexA.getVisitStatus());
         assertTrue(vertexB.getVisitStatus());
         assertTrue(vertexC.getVisitStatus());
+    }
+
+    //also passes
+    @Test
+    public void testBreadthORDER() {
+        Vertex vertexA = new Vertex("A");
+        Vertex vertexB = new Vertex("B");
+        Vertex vertexC = new Vertex("C");
+        Vertex vertexD = new Vertex("D");
+
+        testGraph.addVertex(vertexA);
+        testGraph.addVertex(vertexB);
+        testGraph.addVertex(vertexC);
+        testGraph.addVertex(vertexD);
+
+        testGraph.addEdge(vertexA, vertexB, 1.0f);
+        testGraph.addEdge(vertexA, vertexC, 2.0f);
+        testGraph.addEdge(vertexB, vertexC, 3.0f);
+        testGraph.addEdge(vertexB, vertexD, 4.0f);
+
+        // Create an instance of GraphTraversal
+        GraphTraversal graphTraversal = new GraphTraversal(testGraph);
+        graphTraversal.breadthFirstTraversal(vertexA);
+
+        LinkedList<Vertex> visitOrder = graphTraversal.vertexOrdering();
+
+        assertEquals("A", visitOrder.get(0).getLabel());
+        assertEquals("B", visitOrder.get(1).getLabel());
+        assertEquals("C", visitOrder.get(2).getLabel());
+        assertEquals("D", visitOrder.get(3).getLabel());
     }
 
     @Test
