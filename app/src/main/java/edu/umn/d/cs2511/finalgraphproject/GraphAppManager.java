@@ -70,25 +70,25 @@ public class GraphAppManager {
                 if (mazeGrid[i][j] == 0) {
                     Vertex currentVertex = graph.getVertex("Vertex_" + i + "_" + j);
 
-                    // Connect to left neighbor
+                    //connect to left
                     if (j > 0 && mazeGrid[i][j - 1] == 0) {
                         Vertex leftNeighbor = graph.getVertex("Vertex_" + i + "_" + (j - 1));
                         graph.addEdge(currentVertex, leftNeighbor, 1.0f);
                     }
 
-                    // Connect to right neighbor
+                    //right neighbor
                     if (j < mazeGrid[0].length - 1 && mazeGrid[i][j + 1] == 0) {
                         Vertex rightNeighbor = graph.getVertex("Vertex_" + i + "_" + (j + 1));
                         graph.addEdge(currentVertex, rightNeighbor, 1.0f);
                     }
 
-                    // Connect to upper neighbor
+                    //upper neighbor
                     if (i > 0 && mazeGrid[i - 1][j] == 0) {
                         Vertex upperNeighbor = graph.getVertex("Vertex_" + (i - 1) + "_" + j);
                         graph.addEdge(currentVertex, upperNeighbor, 1.0f);
                     }
 
-                    // Connect to lower neighbor
+                    //lower
                     if (i < mazeGrid.length - 1 && mazeGrid[i + 1][j] == 0) {
                         Vertex lowerNeighbor = graph.getVertex("Vertex_" + (i + 1) + "_" + j);
                         graph.addEdge(currentVertex, lowerNeighbor, 1.0f);
@@ -100,15 +100,6 @@ public class GraphAppManager {
         return graph;
     }
 
-    private void connectNeighbor(Graph graph, int[][] mazeGrid, int neighborRow, int neighborCol, Vertex currentVertex, float weight) {
-        int rows = mazeGrid.length;
-        int columns = mazeGrid[0].length;
-
-        if (neighborRow >= 0 && neighborRow < rows && neighborCol >= 0 && neighborCol < columns && mazeGrid[neighborRow][neighborCol] == 0) {
-            Vertex neighborVertex = new Vertex(neighborRow + "," + neighborCol);
-            graph.addEdge(currentVertex, neighborVertex, weight);
-        }
-    }
     /**
      * Initializes the graph in presenter
      * @return graph

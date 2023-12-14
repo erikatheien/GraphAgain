@@ -101,8 +101,8 @@ public class MazeGraphView extends View {
      * @param edge
      */
     private void drawEdge(Canvas canvas, Edge edge) {
-        int startX = Integer.parseInt(edge.getSource().getLabel().split("_")[1]) * gridSize;
-        int startY = Integer.parseInt(edge.getSource().getLabel().split("_")[2]) * gridSize;
+        int startX = Integer.parseInt(Edge.getSource().getLabel().split("_")[1]) * gridSize;
+        int startY = Integer.parseInt(Edge.getSource().getLabel().split("_")[2]) * gridSize;
         int endX = Integer.parseInt(edge.getDestination().getLabel().split("_")[1]) * gridSize;
         int endY = Integer.parseInt(edge.getDestination().getLabel().split("_")[2]) * gridSize;
 
