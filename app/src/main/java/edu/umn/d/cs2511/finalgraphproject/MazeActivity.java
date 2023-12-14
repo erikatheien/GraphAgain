@@ -18,7 +18,6 @@ public class MazeActivity extends AppCompatActivity implements MVP_GraphContract
         mazeGraphView = findViewById(R.id.mazeGraphView);
     }
 
-
     @Override
     public void displayGraph(Graph graphObject) {
         mazeGraphView.setGraph(graphObject);

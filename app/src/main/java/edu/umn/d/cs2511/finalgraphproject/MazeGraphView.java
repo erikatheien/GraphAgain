@@ -10,6 +10,7 @@ import java.util.LinkedList;
 import androidx.annotation.Nullable;
 public class MazeGraphView extends View {
 
+    //constructor
     public MazeGraphView(Context context, @Nullable AttributeSet attributeSet) {
         super(context, attributeSet);
         initializePaint();
@@ -18,32 +19,35 @@ public class MazeGraphView extends View {
     private int gridSize = 100;
 
     //DRAW HERE !!!
-    private Graph graph;
+    Graph graph = new Graph();
     private LinkedList<Vertex> traversalResult;
     private Paint vertexPaint;
     private Paint edgePaint;
+    private Paint traversalPaint;
 
-    /**
-     *
-     */
     public void initializePaint() {
         vertexPaint = new Paint();
         vertexPaint.setColor(getResources().getColor(R.color.coral));
         vertexPaint.setStyle(Paint.Style.FILL);
 
         edgePaint = new Paint();
-        // set color and stroke width
         edgePaint.setColor(getResources().getColor(R.color.palepink));
         edgePaint.setStyle(Paint.Style.STROKE);
         edgePaint.setStrokeWidth(5);
+
+        traversalPaint = new Paint();
+        traversalPaint.setColor(getResources().getColor(R.color.black));
+        traversalPaint.setStyle(Paint.Style.STROKE);
+        traversalPaint.setStrokeWidth(5);
+
     }
 
     /**
+     * Set the graph to be displayed
      *
-     * @param graph
+     * @param graph is the displayed
      */
     public void setGraph(Graph graph) {
-        graph = new Graph();
         this.graph = graph;
         invalidate();
     }
@@ -60,7 +64,7 @@ public class MazeGraphView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (graph != null) {
+        //if (graph != null) {
             // Draw vertices
             for (Vertex vertex : graph.getVertices()) {
                 drawVertex(canvas, vertex);
@@ -82,9 +86,12 @@ public class MazeGraphView extends View {
                 }
             }
         }
-    }
+    //}
 
     /**
+     * drawVertex
+     *
+     * draws the Vertexes using vertexPaint and coordinates
      *
      * @param canvas
      * @param vertex
@@ -97,6 +104,9 @@ public class MazeGraphView extends View {
     }
 
     /**
+     * drawEdge
+     *
+     * draws the Edges using edgePaint and coordinates
      *
      * @param canvas
      * @param edge
@@ -111,6 +121,9 @@ public class MazeGraphView extends View {
     }
 
     /**
+     * drawTraversalPath
+     *
+     * draws the path of the traversal being used on the graph using traversalPaint
      *
      * @param canvas
      * @param currentVertex
@@ -121,7 +134,7 @@ public class MazeGraphView extends View {
         int startY = Integer.parseInt(currentVertex.getLabel().split("_")[2]) * gridSize;
         int endX = Integer.parseInt(nextVertex.getLabel().split("_")[1]) * gridSize;
         int endY = Integer.parseInt(nextVertex.getLabel().split("_")[2]) * gridSize;
-        canvas.drawLine(startX, startY, endX, endY, edgePaint);
+        canvas.drawLine(startX, startY, endX, endY, traversalPaint);
     }
 }
 
