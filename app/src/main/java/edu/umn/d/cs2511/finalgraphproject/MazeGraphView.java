@@ -17,7 +17,7 @@ public class MazeGraphView extends View {
         initializePaint();
     }
 
-    private int gridSize = 100;
+    private int gridSize = 150;
 
     //DRAW HERE !!!
     Graph graph = new Graph();
@@ -66,6 +66,7 @@ public class MazeGraphView extends View {
     protected void onDraw(Canvas canvas) {
         Log.d("MazeGraphView", "onDraw called");
         super.onDraw(canvas);
+
         // Draw vertices
         for (Vertex vertex : graph.getVertices()) {
             drawVertex(canvas, vertex);
