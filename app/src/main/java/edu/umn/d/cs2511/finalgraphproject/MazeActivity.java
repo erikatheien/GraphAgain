@@ -8,7 +8,7 @@ import java.util.LinkedList;
 
 public class MazeActivity extends AppCompatActivity implements MVP_GraphContract.View {
 
-    MazeGraphView mazeGraphView = findViewById(R.id.mazeGraphView);
+    MazeGraphView mazeGraphView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

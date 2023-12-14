@@ -60,25 +60,26 @@ public class MazeGraphView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-
-        // Draw vertices
-        for (Vertex vertex : graph.getVertices()) {
-            drawVertex(canvas, vertex);
-        }
-
-        // Draw edges
-        for (Vertex vertex : graph.getVertices()) {
-            for (Edge edge : vertex.getAdjacencyList()) {
-                drawEdge(canvas, edge);
+        if (graph != null) {
+            // Draw vertices
+            for (Vertex vertex : graph.getVertices()) {
+                drawVertex(canvas, vertex);
             }
-        }
 
-        // Draw traversal path
-        if (traversalResult != null && traversalResult.size() > 1) {
-            for (int i = 0; i < traversalResult.size() - 1; i++) {
-                Vertex currentVertex = traversalResult.get(i);
-                Vertex nextVertex = traversalResult.get(i + 1);
-                drawTraversalPath(canvas, currentVertex, nextVertex);
+            // Draw edges
+            for (Vertex vertex : graph.getVertices()) {
+                for (Edge edge : vertex.getAdjacencyList()) {
+                    drawEdge(canvas, edge);
+                }
+            }
+
+            // Draw traversal path
+            if (traversalResult != null && traversalResult.size() > 1) {
+                for (int i = 0; i < traversalResult.size() - 1; i++) {
+                    Vertex currentVertex = traversalResult.get(i);
+                    Vertex nextVertex = traversalResult.get(i + 1);
+                    drawTraversalPath(canvas, currentVertex, nextVertex);
+                }
             }
         }
     }
