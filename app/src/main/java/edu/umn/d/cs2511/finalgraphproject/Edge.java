@@ -3,7 +3,7 @@ package edu.umn.d.cs2511.finalgraphproject;
 import java.util.LinkedList;
 
 public class Edge {
-    private final Vertex src;
+    private static Vertex src = null;
     private final Vertex dst;
     //private boolean visited;
     private final float weight;
@@ -20,7 +20,7 @@ public class Edge {
         this.weight = weight;
     }
 
-    public Vertex getSource() {
+    public static Vertex getSource() {
         return src;
     }
 

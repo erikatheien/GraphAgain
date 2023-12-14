@@ -8,26 +8,30 @@ import java.util.LinkedList;
 
 public class MazeActivity extends AppCompatActivity implements MVP_GraphContract.View {
 
+    MazeGraphView mazeGraphView = findViewById(R.id.mazeGraphView);
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maze);
+
+        mazeGraphView = findViewById(R.id.mazeGraphView);
     }
 
 
     @Override
-    public void displayGraph(Graph graph) {
-
-
-    }
-
-    @Override
-    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
+    public void displayGraph(Graph graphObject) {
+        mazeGraphView.setGraph(graphObject);
 
     }
 
-    @Override
-    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
-
-    }
+//    @Override
+//    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
+//
+//    }
+//
+//    @Override
+//    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
+//
+//    }
 }

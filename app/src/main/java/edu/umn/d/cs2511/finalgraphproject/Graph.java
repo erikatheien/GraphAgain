@@ -76,4 +76,12 @@ public class Graph {
     }
     private final HashMap< Vertex, LinkedList< Edge > > adjacencyList;
 
+    public Vertex getVertex(String label) {
+        for(Vertex vertex : adjacencyList.keySet()) {
+            if (vertex.getLabel().equals(label)) {
+                return vertex;
+            }
+        }
+        return null;
+    }
 }

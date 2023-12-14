@@ -16,6 +16,7 @@ public class GraphAppManager {
         return graph;
     }
 
+    //I dont think I need this:
     public void makeMaze(){
 
         Vertex vertexA = new Vertex("A");
@@ -57,7 +58,8 @@ public class GraphAppManager {
         for (int i = 0; i < mazeGrid.length; i++) {
             for (int j = 0; j < mazeGrid[0].length; j++) {
                 if (mazeGrid[i][j] == 0) {
-                    Vertex vertex = new Vertex(i + "," + j);
+                    String label = "Vertex_" + i + "_" + j;
+                    Vertex vertex = new Vertex(label);
                     graph.addVertex(vertex);
                 }
             }
@@ -66,13 +68,31 @@ public class GraphAppManager {
         for (int i = 0; i < mazeGrid.length; i++) {
             for (int j = 0; j < mazeGrid[0].length; j++) {
                 if (mazeGrid[i][j] == 0) {
-                    Vertex currentVertex = new Vertex(i + "," + j);
+                    Vertex currentVertex = graph.getVertex("Vertex_" + i + "_" + j);
 
-                    // Check and connect to the neighbors with weights
-                    connectNeighbor(graph, mazeGrid, i, j - 1, currentVertex, 1.0f); // Left
-                    connectNeighbor(graph, mazeGrid, i, j + 1, currentVertex, 1.0f); // Right
-                    connectNeighbor(graph, mazeGrid, i - 1, j, currentVertex, 1.0f); // Up
-                    connectNeighbor(graph, mazeGrid, i + 1, j, currentVertex, 1.0f); // Down
+                    // Connect to left neighbor
+                    if (j > 0 && mazeGrid[i][j - 1] == 0) {
+                        Vertex leftNeighbor = graph.getVertex("Vertex_" + i + "_" + (j - 1));
+                        graph.addEdge(currentVertex, leftNeighbor, 1.0f);
+                    }
+
+                    // Connect to right neighbor
+                    if (j < mazeGrid[0].length - 1 && mazeGrid[i][j + 1] == 0) {
+                        Vertex rightNeighbor = graph.getVertex("Vertex_" + i + "_" + (j + 1));
+                        graph.addEdge(currentVertex, rightNeighbor, 1.0f);
+                    }
+
+                    // Connect to upper neighbor
+                    if (i > 0 && mazeGrid[i - 1][j] == 0) {
+                        Vertex upperNeighbor = graph.getVertex("Vertex_" + (i - 1) + "_" + j);
+                        graph.addEdge(currentVertex, upperNeighbor, 1.0f);
+                    }
+
+                    // Connect to lower neighbor
+                    if (i < mazeGrid.length - 1 && mazeGrid[i + 1][j] == 0) {
+                        Vertex lowerNeighbor = graph.getVertex("Vertex_" + (i + 1) + "_" + j);
+                        graph.addEdge(currentVertex, lowerNeighbor, 1.0f);
+                    }
                 }
             }
         }

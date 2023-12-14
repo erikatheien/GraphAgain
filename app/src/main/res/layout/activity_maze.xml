@@ -7,4 +7,9 @@
     android:background="@color/background"
     tools:context=".MazeActivity">
 
+    <edu.umn.d.cs2511.finalgraphproject.MazeGraphView
+        android:id="@+id/mazeGraphView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

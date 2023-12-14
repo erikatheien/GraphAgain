@@ -67,7 +67,7 @@ public class GraphTraversal {
 
         while (!priorityQueue.isEmpty()) {
             Vertex u = priorityQueue.poll();
-            u.setVisitStatus(true);
+            //u.setVisitStatus(true);
 
             for (Edge edge : graph.getEdges(u)) {
                 Vertex v = edge.getDestination();
@@ -80,6 +80,7 @@ public class GraphTraversal {
 
                         priorityQueue.remove(v);
                         priorityQueue.add(v);
+                        distances.clear();
                     }
                 }
             }

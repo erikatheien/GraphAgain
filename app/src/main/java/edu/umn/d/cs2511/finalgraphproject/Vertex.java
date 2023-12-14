@@ -1,6 +1,7 @@
 package edu.umn.d.cs2511.finalgraphproject;
 
 import java.util.LinkedList;
+import java.util.Objects;
 
 public class Vertex {
 
@@ -52,4 +53,22 @@ public class Vertex {
                 // You can add more information if needed
                 '}';
     }
+
+//    @Override
+//    public boolean equals(Object obj) {
+//        if (this == obj) {
+//            return true;
+//        }
+//        if (obj == null || getClass() != obj.getClass()) {
+//            return false;
+//        }
+//        Vertex otherVertex = (Vertex) obj;
+//        return Objects.equals(vLabel, otherVertex.vLabel);
+//    }
+//
+//    // Also override hashCode for consistency
+//    @Override
+//    public int hashCode() {
+//        return Objects.hash(vLabel);
+//    }
 }

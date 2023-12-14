@@ -9,9 +9,9 @@ public interface MVP_GraphContract{
         void displayGraph(Graph graph);
 
         // Display the shortest path in the UI
-        void displayShortestPath(LinkedList<Vertex> shortestPath);
+        //void displayShortestPath(LinkedList<Vertex> shortestPath);
 
-        void displayTraverseResult(LinkedList<Vertex> traverseResult);
+        //void displayTraverseResult(LinkedList<Vertex> traverseResult);
     }
 
     interface Presenter {

@@ -77,14 +77,14 @@ public class ExampleUnitTest {
         GraphTraversal graphTraversal = new GraphTraversal(testGraph);
         graphTraversal.dijkstrasTraversal(testGraph, sourceVertex);
 
-        // Test the order
         LinkedList<Vertex> traversalOrder = graphTraversal.vertexOrdering();
-
-        // Define the expected order
         LinkedList<Vertex> expectedOrder = new LinkedList<>(Arrays.asList(vertexA, vertexB, vertexC, vertexD));
 
-        // Assert the order of visitation
-        assertEquals(expectedOrder, traversalOrder);
+        assertEquals("Unexpected order!", expectedOrder, traversalOrder);
+
+        System.out.println(testGraph);
+
+    }
 
 //        Vertex sourceVertex = new Vertex("A");
 //
@@ -102,7 +102,7 @@ public class ExampleUnitTest {
 //        assertEquals(new Vertex("B"), distances.keySet().toArray()[1]);  //Vertex B should be 2nd visited
 //        assertEquals(new Vertex("C"), distances.keySet().toArray()[2]);  //Vertex C should be 3rd visited
 //        assertEquals(new Vertex("D"), distances.keySet().toArray()[3]);  //Vertex D should be 4th visited I THINKKKK
-    }
+
 
     //sample graph
     private Graph createSampleGraph() {
