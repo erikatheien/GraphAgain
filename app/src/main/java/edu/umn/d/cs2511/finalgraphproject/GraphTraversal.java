@@ -55,12 +55,15 @@ public class GraphTraversal {
         }
     }
 
+    /**
+     * keeps track of the vertex order... in other words the traversal order
+     */
     public LinkedList<Vertex> vertexOrdering() {
         return new LinkedList<>(visitOrder);
     }
 
-    //does not pass :(
 
+    //does not pass :(
     /**
      * dijkstrasTraversal traversal algorithm
      *

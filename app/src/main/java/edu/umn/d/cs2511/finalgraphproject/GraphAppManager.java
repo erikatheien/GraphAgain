@@ -1,8 +1,11 @@
 package edu.umn.d.cs2511.finalgraphproject;
 
+import java.util.LinkedList;
+
 public class GraphAppManager {
     private Graph graph;
     //private Maze maze;
+    private Vertex sourceVertex;
 
     public GraphAppManager() {
         graph = makeGraphFromMazeDescription();
@@ -14,6 +17,21 @@ public class GraphAppManager {
      */
     public Graph getGraph() {
         return graph;
+    }
+
+    /**
+     * Keeps track of the breadth first traversal order so it can be drawn
+     *
+     * @param source beginning vertex
+     * @return the traversal order
+     */
+    public LinkedList<Vertex> getBreadthFirstTraversalOrder(Vertex source) {
+        GraphTraversal graphTraversal = new GraphTraversal(graph);
+        graphTraversal.breadthFirstTraversal(source);
+
+        sourceVertex = source;
+
+        return graphTraversal.vertexOrdering();
     }
 
     /**
@@ -37,7 +55,7 @@ public class GraphAppManager {
         int sourceVertexRow = 1;
         int sourceVertexColumn = 2;
 
-        Vertex sourceVertex = null;
+        sourceVertex = null;
 
         for (int i = 0; i < mazeGrid.length; i++) {
             for (int j = 0; j < mazeGrid[0].length; j++) {
@@ -91,6 +109,14 @@ public class GraphAppManager {
         graphTraversal.breadthFirstTraversal(sourceVertex);
 
         return graph;
+    }
+
+    /**
+     *
+     * @return the sourceVertex used to traverse
+     */
+    public Vertex getSourceVertex() {
+        return sourceVertex;
     }
 
     /**

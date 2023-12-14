@@ -22,8 +22,17 @@ public class MazeActivity extends AppCompatActivity implements MVP_GraphContract
         //get graph from graphappmanager
         Graph graphObject = graphAppManager.getGraph();
 
-        //display graph upon creation
+        //display graph and traversal upon creation
         displayGraph(graphObject);
+        traverseAndDisplay();
+    }
+
+    private void traverseAndDisplay() {
+        // Traverse the graph and get the result
+        LinkedList<Vertex> traverseResult = graphAppManager.getBreadthFirstTraversalOrder(graphAppManager.getSourceVertex());
+
+        // Display the traversal result
+        displayTraverseResult(traverseResult);
     }
 
     @Override
@@ -31,15 +40,13 @@ public class MazeActivity extends AppCompatActivity implements MVP_GraphContract
         mazeGraphView.setGraph(graphObject);
 
     }
-
-
 //    @Override
 //    public void displayShortestPath(LinkedList<Vertex> shortestPath) {
 //
 //    }
 //
-//    @Override
-//    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
-//
-//    }
+    @Override
+    public void displayTraverseResult(LinkedList<Vertex> traverseResult) {
+        mazeGraphView.setTraversalResult(traverseResult);
+    }
 }

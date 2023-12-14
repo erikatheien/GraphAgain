@@ -11,7 +11,7 @@ public interface MVP_GraphContract{
         // Display the shortest path in the UI
         //void displayShortestPath(LinkedList<Vertex> shortestPath);
 
-        //void displayTraverseResult(LinkedList<Vertex> traverseResult);
+        void displayTraverseResult(LinkedList<Vertex> traverseResult);
     }
 
     interface Presenter {

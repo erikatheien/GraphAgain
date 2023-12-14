@@ -16,6 +16,7 @@ public class Presenter implements MVP_GraphContract.Presenter {
         graphManager = new GraphAppManager();
 
         breadthFirst = new GraphTraversal(newGraph);
+
         dijkstras = new GraphTraversal(newGraph);
 
     }
@@ -38,6 +39,7 @@ public class Presenter implements MVP_GraphContract.Presenter {
     }
 
     public void traverseWithBreadthFirst(Vertex source) {
+        LinkedList<Vertex> traversalOrder = graphManager.getBreadthFirstTraversalOrder(source);
         breadthFirst.breadthFirstTraversal(source);
     }
 
