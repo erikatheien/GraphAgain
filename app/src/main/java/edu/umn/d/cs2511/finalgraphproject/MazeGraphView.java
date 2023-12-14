@@ -3,6 +3,7 @@ package edu.umn.d.cs2511.finalgraphproject;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
 import android.graphics.Paint;
 
@@ -63,30 +64,29 @@ public class MazeGraphView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        Log.d("MazeGraphView", "onDraw called");
         super.onDraw(canvas);
-        //if (graph != null) {
-            // Draw vertices
-            for (Vertex vertex : graph.getVertices()) {
-                drawVertex(canvas, vertex);
-            }
+        // Draw vertices
+        for (Vertex vertex : graph.getVertices()) {
+            drawVertex(canvas, vertex);
+        }
 
-            // Draw edges
-            for (Vertex vertex : graph.getVertices()) {
-                for (Edge edge : vertex.getAdjacencyList()) {
-                    drawEdge(canvas, edge);
-                }
-            }
-
-            // Draw traversal path
-            if (traversalResult != null && traversalResult.size() > 1) {
-                for (int i = 0; i < traversalResult.size() - 1; i++) {
-                    Vertex currentVertex = traversalResult.get(i);
-                    Vertex nextVertex = traversalResult.get(i + 1);
-                    drawTraversalPath(canvas, currentVertex, nextVertex);
-                }
+        // Draw edges
+        for (Vertex vertex : graph.getVertices()) {
+            for (Edge edge : vertex.getAdjacencyList()) {
+                drawEdge(canvas, edge);
             }
         }
-    //}
+
+        // Draw traversal path
+        if (traversalResult != null && traversalResult.size() > 1) {
+            for (int i = 0; i < traversalResult.size() - 1; i++) {
+                Vertex currentVertex = traversalResult.get(i);
+                Vertex nextVertex = traversalResult.get(i + 1);
+                drawTraversalPath(canvas, currentVertex, nextVertex);
+            }
+        }
+    }
 
     /**
      * drawVertex
@@ -97,6 +97,7 @@ public class MazeGraphView extends View {
      * @param vertex
      */
     private void drawVertex(Canvas canvas, Vertex vertex) {
+        Log.d("MazeGraphView", "drawVertex called");
         // Implement the logic to draw a vertex on the canvas
         float x = Integer.parseInt(vertex.getLabel().split("_")[1]) * gridSize;
         float y = Integer.parseInt(vertex.getLabel().split("_")[2]) * gridSize;

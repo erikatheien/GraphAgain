@@ -16,34 +16,6 @@ public class GraphAppManager {
         return graph;
     }
 
-    //I dont think I need this:
-    public void makeMaze(){
-
-        Vertex vertexA = new Vertex("A");
-        Vertex vertexB = new Vertex("B");
-        Vertex vertexC = new Vertex("C");
-        Vertex vertexD = new Vertex("D");
-
-        graph.addVertex(vertexA);
-        graph.addVertex(vertexB);
-        graph.addVertex(vertexC);
-        graph.addVertex(vertexD);
-
-        graph.addEdge(vertexA, vertexB, 1.0f);
-        graph.addEdge(vertexB, vertexC, 2.0f);
-        graph.addEdge(vertexC, vertexD, 1.0f);
-
-        graph.addEdge(vertexB, vertexD, 5.0f);
-        graph.addEdge(vertexA, vertexC, 4.0f);
-        graph.addEdge(vertexA, vertexD, 8.0f);
-
-        Vertex sourceVertex = new Vertex("A");
-
-        GraphTraversal graphTraversal = new GraphTraversal(graph);
-        graphTraversal.dijkstrasTraversal(graph, sourceVertex);
-
-    }
-
     /**
      * Creates a graph from maze :3
      * 0 = open paths and 1s = closed paths, very very simple maze/graph

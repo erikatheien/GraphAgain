@@ -105,9 +105,7 @@ public class GraphTraversal {
         }
     }
 
-    public static Map<Vertex, Float> getDistances() {
-        return distances;
-    }
+
 
 //    public static LinkedList<Vertex> dijkstrasTraversal (Graph graph, Vertex startVertex, Vertex endVertex) {
 //        LinkedList<Vertex> shortestPath = new LinkedList<>();
