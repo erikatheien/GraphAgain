@@ -45,8 +45,10 @@ public class GraphAppManager {
     }
 
     /**
+     * Creates a graph from maze :3
+     * 0 = open paths and 1s = closed paths, very very simple maze/graph
      *
-     * @return
+     * @return A graph object for the maze
      */
     public Graph makeGraphFromMazeDescription() {
         int[][] mazeGrid = {
@@ -59,12 +61,23 @@ public class GraphAppManager {
 
         Graph graph = new Graph();
 
+        //starting node set!
+        int sourceVertexRow = 1;
+        int sourceVertexColumn = 2;
+
+        Vertex sourceVertex = null;
+
         for (int i = 0; i < mazeGrid.length; i++) {
             for (int j = 0; j < mazeGrid[0].length; j++) {
                 if (mazeGrid[i][j] == 0) {
                     String label = "Vertex_" + i + "_" + j;
                     Vertex vertex = new Vertex(label);
                     graph.addVertex(vertex);
+
+                    //checking if current node matches the set coords
+                    if (i == sourceVertexRow && j == sourceVertexColumn) {
+                        sourceVertex = vertex;
+                    }
                 }
             }
         }
@@ -101,12 +114,17 @@ public class GraphAppManager {
             }
         }
 
+        //traversal...occurs:
+        GraphTraversal graphTraversal = new GraphTraversal(graph);
+        graphTraversal.breadthFirstTraversal(sourceVertex);
+
         return graph;
     }
 
     /**
      * Initializes the graph in presenter
-     * @return graph
+     *
+     * @return graph representation
      */
     public Graph initializeGraph() {
         graph = makeGraphFromMazeDescription();

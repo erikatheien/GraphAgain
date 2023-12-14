@@ -21,6 +21,14 @@ public class GraphTraversal {
     }
 
     //uses queue!
+    //passes at least I have one that passes
+    /**
+     * breadthFirstTraversal algorithm
+     *
+     * visits each neighbor of current vertex before moving on, visits each vertex
+     *
+     * @param v vertex being traversed
+     */
     public void breadthFirstTraversal (Vertex v) {
 
         Queue<Vertex> q = new LinkedList<>();
@@ -51,6 +59,16 @@ public class GraphTraversal {
         return new LinkedList<>(visitOrder);
     }
 
+    //does not pass :(
+
+    /**
+     * dijkstrasTraversal traversal algorithm
+     *
+     * finds the fastest route through a graph by using weights
+     *
+     * @param graph the graph...to be traversed
+     * @param source the starting node/vertex for the traversal
+     */
     public void dijkstrasTraversal(Graph graph, Vertex source) {
         Map<Vertex, Float> distances = new HashMap<>();
         PriorityQueue<Vertex> priorityQueue = new PriorityQueue<>(Comparator.comparing(distances::get));
