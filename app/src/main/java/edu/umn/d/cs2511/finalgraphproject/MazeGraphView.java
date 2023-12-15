@@ -53,6 +53,14 @@ public class MazeGraphView extends View {
         invalidate();
     }
 
+
+    private LinkedList<Vertex> traversalOrder;
+
+    public void setTraversalOrder(LinkedList<Vertex> traversalOrder) {
+        this.traversalOrder = traversalOrder;
+        invalidate(); // Trigger redraw
+    }
+
     /**
      *
      * @param traversalResult
@@ -87,6 +95,20 @@ public class MazeGraphView extends View {
                 drawTraversalPath(canvas, currentVertex, nextVertex);
             }
         }
+
+        // Draw traversal order
+        if (traversalOrder != null && traversalOrder.size() > 0) {
+            for (int i = 0; i < traversalOrder.size(); i++) {
+                drawTraversalOrder(canvas, traversalOrder.get(i), i + 1);
+            }
+        }
+    }
+
+    private void drawTraversalOrder(Canvas canvas, Vertex vertex, int order) {
+        // Draw the order of visited vertices
+        float x = Integer.parseInt(vertex.getLabel().split("_")[1]) * gridSize;
+        float y = Integer.parseInt(vertex.getLabel().split("_")[2]) * gridSize;
+        canvas.drawText(String.valueOf(order), x, y, traversalPaint);
     }
 
     /**

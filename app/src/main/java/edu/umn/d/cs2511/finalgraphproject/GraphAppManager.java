@@ -4,8 +4,8 @@ import java.util.LinkedList;
 
 public class GraphAppManager {
     private Graph graph;
-    //private Maze maze;
     private Vertex sourceVertex;
+    private MazeGraphView mazeGraphView;
 
     public GraphAppManager() {
         graph = makeGraphFromMazeDescription();
@@ -31,7 +31,15 @@ public class GraphAppManager {
 
         sourceVertex = source;
 
+        if (mazeGraphView != null) {
+            mazeGraphView.setTraversalOrder(graphTraversal.vertexOrdering());
+        }
+
         return graphTraversal.vertexOrdering();
+    }
+
+    public void setMazeGraphView(MazeGraphView mazeGraphView) {
+        this.mazeGraphView = mazeGraphView;
     }
 
     /**
@@ -107,6 +115,10 @@ public class GraphAppManager {
         //traversal...occurs:
         GraphTraversal graphTraversal = new GraphTraversal(graph);
         graphTraversal.breadthFirstTraversal(sourceVertex);
+
+        if (mazeGraphView != null) {
+            mazeGraphView.setTraversalOrder(graphTraversal.vertexOrdering());
+        }
 
         return graph;
     }

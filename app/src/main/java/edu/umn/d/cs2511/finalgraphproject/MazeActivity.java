@@ -25,6 +25,7 @@ public class MazeActivity extends AppCompatActivity implements MVP_GraphContract
         //display graph and traversal upon creation
         displayGraph(graphObject);
         traverseAndDisplay();
+        graphAppManager.setMazeGraphView(mazeGraphView);
     }
 
     private void traverseAndDisplay() {
